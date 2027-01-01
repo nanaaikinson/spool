@@ -24,7 +24,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     go build -trimpath -ldflags="$LDFLAGS" -o /out/spool ./cmd/server && \
     go build -trimpath -ldflags="$LDFLAGS" -o /out/spool-demo ./cmd/demo
 
-FROM alpine:3.24 AS base
+FROM alpine:3.25 AS base
 # /data is owned by spool so a named volume mounted there starts writable.
 RUN apk add --no-cache ca-certificates && addgroup -S spool && adduser -S spool -G spool && \
     install -d -o spool -g spool /data
